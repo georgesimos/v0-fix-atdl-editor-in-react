@@ -6,7 +6,7 @@ import type { ParsedFIXatdl, Strategy } from "@/lib/fixatdl-types"
 import { FileUploader } from "@/components/file-uploader"
 import { FIXatdlEditor } from "@/components/fixatdl-editor"
 import { XMLEditor } from "@/components/xml-editor"
-import { Button } from "@/components/ui/button"
+import { Button, SegmentedButtonGroup, Banner, BannerContent } from "@salt-ds/core"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
 export default function Home() {
@@ -92,22 +92,17 @@ export default function Home() {
             </p>
           </div>
           {parsedData && (
-            <div className="flex gap-2 border border-border rounded-lg p-1 bg-muted/50">
+            <SegmentedButtonGroup>
               <Button
                 onClick={() => setCurrentView("form")}
-                variant={currentView === "form" ? "default" : "ghost"}
-                size="sm"
+                sentiment={currentView === "form" ? "accented" : "neutral"}
               >
                 Form View
               </Button>
-              <Button
-                onClick={() => setCurrentView("xml")}
-                variant={currentView === "xml" ? "default" : "ghost"}
-                size="sm"
-              >
+              <Button onClick={() => setCurrentView("xml")} sentiment={currentView === "xml" ? "accented" : "neutral"}>
                 XML Editor
               </Button>
-            </div>
+            </SegmentedButtonGroup>
           )}
         </div>
 
@@ -118,7 +113,7 @@ export default function Home() {
                 <div className="flex-1">
                   <FileUploader onFileLoad={handleFileLoad} />
                 </div>
-                <Button onClick={handleLoadSample} variant="secondary">
+                <Button onClick={handleLoadSample} sentiment="neutral">
                   Load Sample
                 </Button>
               </div>
@@ -130,22 +125,25 @@ export default function Home() {
               )}
 
               {!error && (
-                <div className="border border-border rounded-lg p-6 bg-card">
-                  <h2 className="text-xl font-semibold mb-4">Getting Started</h2>
-                  <div className="space-y-3 text-sm text-muted-foreground">
-                    <p>
-                      Upload a FIXatdl XML file or load the sample to begin configuring algorithmic trading parameters.
-                    </p>
-                    <p>This editor supports:</p>
-                    <ul className="list-disc list-inside space-y-1 ml-4">
-                      <li>Multiple control types (text fields, dropdowns, sliders, checkboxes, etc.)</li>
-                      <li>Dynamic validation rules and parameter constraints</li>
-                      <li>State-based control visibility and enablement</li>
-                      <li>FIX message generation from configured parameters</li>
-                      <li>XML editor for direct file editing</li>
-                    </ul>
-                  </div>
-                </div>
+                <Banner status="info">
+                  <BannerContent>
+                    <h2 className="text-xl font-semibold mb-4">Getting Started</h2>
+                    <div className="space-y-3 text-sm">
+                      <p>
+                        Upload a FIXatdl XML file or load the sample to begin configuring algorithmic trading
+                        parameters.
+                      </p>
+                      <p>This editor supports:</p>
+                      <ul className="list-disc list-inside space-y-1 ml-4">
+                        <li>Multiple control types (text fields, dropdowns, sliders, checkboxes, etc.)</li>
+                        <li>Dynamic validation rules and parameter constraints</li>
+                        <li>State-based control visibility and enablement</li>
+                        <li>FIX message generation from configured parameters</li>
+                        <li>XML editor for direct file editing</li>
+                      </ul>
+                    </div>
+                  </BannerContent>
+                </Banner>
               )}
             </>
           )}

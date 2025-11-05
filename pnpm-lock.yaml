@@ -96,8 +96,8 @@ importers:
         specifier: 1.1.6
         version: 1.1.6(@types/react-dom@19.0.0)(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@salt-ds/core':
-        specifier: ^1.38.0
-        version: 1.38.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+        specifier: latest
+        version: 1.52.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@salt-ds/icons':
         specifier: ^1.14.0
         version: 1.14.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -105,8 +105,8 @@ importers:
         specifier: ^1.0.0-alpha.54
         version: 1.0.0-alpha.54(@types/react-dom@19.0.0)(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(scheduler@0.27.0)
       '@salt-ds/theme':
-        specifier: ^1.22.0
-        version: 1.22.0
+        specifier: latest
+        version: 1.35.0
       '@vercel/analytics':
         specifier: latest
         version: 1.5.0(next@16.0.0(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react@19.2.0)
@@ -1171,8 +1171,8 @@ packages:
   '@radix-ui/rect@1.1.0':
     resolution: {integrity: sha512-A9+lCBZoaMJlVKcRBz2YByCG+Cp2t6nAnMnNba+XiWxnj6r4JUFqfsgwocMBZU9LPtdxC6wB56ySYpc7LQIoJg==}
 
-  '@salt-ds/core@1.38.0':
-    resolution: {integrity: sha512-VQJ4CfUgklh8/E9fwf1hWm5R3D6+z2iqIT+1C+mdyV9I+n94omCU5LNwdnQoOZ1l98lsLDedSyY7cOAKjOQB+A==}
+  '@salt-ds/core@1.52.0':
+    resolution: {integrity: sha512-0hklF23+dLgnMx+A9WdLzI4rdMXDDOPJFafCvG7k7lYh5ymB63fbCS2D2ta9Cb1DviiGXL5TrHA6ZJvxlIVGAw==}
     peerDependencies:
       '@types/react': '>=16.14.0'
       react: '>=16.14.0'
@@ -1183,6 +1183,16 @@ packages:
 
   '@salt-ds/icons@1.14.0':
     resolution: {integrity: sha512-Iae9Tb/xVfyusVm2rn8FZC8DFAjxZgLMCRNMpPUamUfHP2NZqDZdAcnM0zcc6kQOdtScxktdyrA4rmIvHKVdcw==}
+    peerDependencies:
+      '@types/react': '>=16.14.0'
+      react: '>=16.14.0'
+      react-dom: '>=16.14.0'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@salt-ds/icons@1.15.0':
+    resolution: {integrity: sha512-ZUPoUyugmQFCEROArcYKAmGNH2KOBSFeABfGB19rLG4C3EEeFvZtRiQkFSanyt6zPK7m5OZqK3kj4H76RjZU8w==}
     peerDependencies:
       '@types/react': '>=16.14.0'
       react: '>=16.14.0'
@@ -1211,8 +1221,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@salt-ds/theme@1.22.0':
-    resolution: {integrity: sha512-ijevWB5ETv8fspTOIVAwAzaC2yyk1+cNzXZfV8+xWEiXhVdlfVXeeSVYl46pUKW87wMwOsw7e0kXjTFzs28U2A==}
+  '@salt-ds/theme@1.35.0':
+    resolution: {integrity: sha512-AxrAnOuxyOrKSBCSC22qgWfFNE/FPSjc1Dp8OAbwIvyJr3+QfwhyPef1o/vHeK0e5GrmHPV6UbKIeR61pr2K2Q==}
 
   '@salt-ds/window@0.1.1':
     resolution: {integrity: sha512-DKVRbu7YeHdqFECGhC4W3KOF1eWCyGkFyZUEUNZyK4bvPLK1NI8z5JoxGU70dLVsFgjhk4wj3i1MmAVhdXu4lA==}
@@ -2943,10 +2953,21 @@ snapshots:
 
   '@radix-ui/rect@1.1.0': {}
 
-  '@salt-ds/core@1.38.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)':
+  '@salt-ds/core@1.52.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)':
     dependencies:
       '@floating-ui/react': 0.26.28(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-      '@salt-ds/icons': 1.14.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@salt-ds/icons': 1.15.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@salt-ds/styles': 0.2.1(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@salt-ds/window': 0.1.1(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      clsx: 2.1.1
+      react: 19.2.0
+      react-dom: 19.2.0(react@19.2.0)
+      use-sync-external-store: 1.6.0(react@19.2.0)
+    optionalDependencies:
+      '@types/react': 19.0.0
+
+  '@salt-ds/icons@1.14.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)':
+    dependencies:
       '@salt-ds/styles': 0.2.1(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@salt-ds/window': 0.1.1(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       clsx: 2.1.1
@@ -2955,7 +2976,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.0.0
 
-  '@salt-ds/icons@1.14.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)':
+  '@salt-ds/icons@1.15.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)':
     dependencies:
       '@salt-ds/styles': 0.2.1(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@salt-ds/window': 0.1.1(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -2970,7 +2991,7 @@ snapshots:
       '@floating-ui/react': 0.26.28(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@fluentui/react-overflow': 9.6.3(@types/react-dom@19.0.0)(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(scheduler@0.27.0)
       '@internationalized/date': 3.10.0
-      '@salt-ds/core': 1.38.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@salt-ds/core': 1.52.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@salt-ds/icons': 1.14.0(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@salt-ds/styles': 0.2.1(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@salt-ds/window': 0.1.1(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -3001,7 +3022,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.0.0
 
-  '@salt-ds/theme@1.22.0': {}
+  '@salt-ds/theme@1.35.0': {}
 
   '@salt-ds/window@0.1.1(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)':
     dependencies:
