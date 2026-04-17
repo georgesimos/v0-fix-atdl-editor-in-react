@@ -27,6 +27,9 @@ export class FIXatdlParser {
 
     const strategies = this.parseStrategies(xmlDoc)
 
+    console.log("[v0] strategies:", Object.fromEntries(strategies))
+
+
     return {
       strategies: {
         strategyList: strategies,

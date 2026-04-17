@@ -17,18 +17,24 @@ export default function Home() {
   const [xmlContent, setXmlContent] = useState<string>("")
 
   const handleFileLoad = (content: string, filename: string) => {
+    console.log("[v0] handleFileLoad called with filename:", filename)
     try {
       const parser = new FIXatdlParser()
+      console.log("[v0] Parser created, parsing content...")
       const data = parser.parse(content)
+      console.log("[v0] Parsed data:", data)
+      console.log("[v0] Number of strategies:", data.strategies.strategyList.length)
       setParsedData(data)
       setXmlContent(content)
       setError(null)
 
       // Auto-select first strategy if available
       if (data.strategies.strategyList.length > 0) {
+        console.log("[v0] Auto-selecting first strategy:", data.strategies.strategyList[0].name)
         setSelectedStrategy(data.strategies.strategyList[0])
       }
     } catch (err) {
+      console.error("[v0] Parse error:", err)
       setError(err instanceof Error ? err.message : "Failed to parse FIXatdl file")
       setParsedData(null)
       setSelectedStrategy(null)
@@ -36,11 +42,18 @@ export default function Home() {
   }
 
   const handleLoadSample = async () => {
+    console.log("[v0] Load Sample clicked")
     try {
       const response = await fetch("/sample-strategies.xml")
+      console.log("[v0] Fetch response status:", response.status)
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`)
+      }
       const content = await response.text()
+      console.log("[v0] Loaded XML content length:", content.length)
       handleFileLoad(content, "sample-strategies.xml")
     } catch (err) {
+      console.error("[v0] Load Sample error:", err)
       setError(err instanceof Error ? err.message : "Failed to load sample file")
     }
   }
@@ -176,6 +189,7 @@ export default function Home() {
               )}
 
               {selectedStrategy && <FIXatdlEditor strategy={selectedStrategy} onSubmit={handleSubmit} />}
+              <pre> { JSON.stringify(parsedData, null, 4)}</pre>
             </>
           )}
 
